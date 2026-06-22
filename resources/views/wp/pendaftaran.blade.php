@@ -1,0 +1,180 @@
+@extends('layouts.app')
+
+@section('title', 'Pendaftaran Wajib Pajak')
+
+@section('content')
+<div x-data="pendaftaranForm()" class="max-w-3xl mx-auto">
+    <div class="mb-6 text-center">
+        <h1 class="text-2xl font-bold text-foreground">Pendaftaran Wajib Pajak Disabilitas</h1>
+        <p class="text-sm text-muted-foreground mt-1">Lengkapi data diri Anda untuk mendaftar</p>
+    </div>
+
+    <form action="{{ route('wp.pendaftaran.store') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+
+        <div class="bg-background border border-border rounded-lg shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-border">
+                <h2 class="text-lg font-semibold">Data Pribadi</h2>
+                <p class="text-xs text-muted-foreground mt-0.5">Verifikasi melalui NIK via Si Rehsos</p>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label for="nik" class="block text-sm font-medium text-foreground mb-1">NIK <span class="text-red-500">*</span></label>
+                    <input type="text" name="nik" id="nik" value="{{ old('nik') }}" maxlength="16" x-model="form.nik"
+                           class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                           placeholder="16 digit NIK">
+                    @error('nik') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="nama_lengkap" class="block text-sm font-medium text-foreground mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" name="nama_lengkap" id="nama_lengkap" value="{{ old('nama_lengkap') }}" x-model="form.nama_lengkap"
+                               class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        @error('nama_lengkap') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="telepon" class="block text-sm font-medium text-foreground mb-1">No. Telepon / WhatsApp <span class="text-red-500">*</span></label>
+                        <input type="tel" name="telepon" id="telepon" value="{{ old('telepon') }}" x-model="form.telepon"
+                               class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                               placeholder="08xxxxxxxxxx">
+                        @error('telepon') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="tempat_lahir" class="block text-sm font-medium text-foreground mb-1">Tempat Lahir <span class="text-red-500">*</span></label>
+                        <input type="text" name="tempat_lahir" id="tempat_lahir" value="{{ old('tempat_lahir') }}" x-model="form.tempat_lahir"
+                               class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        @error('tempat_lahir') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="tanggal_lahir" class="block text-sm font-medium text-foreground mb-1">Tanggal Lahir <span class="text-red-500">*</span></label>
+                        <input type="date" name="tanggal_lahir" id="tanggal_lahir" value="{{ old('tanggal_lahir') }}" x-model="form.tanggal_lahir"
+                               class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        @error('tanggal_lahir') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+
+                <div>
+                    <label for="jenis_disabilitas" class="block text-sm font-medium text-foreground mb-1">Jenis Disabilitas <span class="text-red-500">*</span></label>
+                    <select name="jenis_disabilitas" id="jenis_disabilitas" x-model="form.jenis_disabilitas"
+                            class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        <option value="">-- Pilih Jenis Disabilitas --</option>
+                        <option value="fisik" {{ old('jenis_disabilitas') === 'fisik' ? 'selected' : '' }}>Fisik</option>
+                        <option value="netra" {{ old('jenis_disabilitas') === 'netra' ? 'selected' : '' }}>Netra</option>
+                        <option value="rungu" {{ old('jenis_disabilitas') === 'rungu' ? 'selected' : '' }}>Rungu</option>
+                        <option value="wicara" {{ old('jenis_disabilitas') === 'wicara' ? 'selected' : '' }}>Wicara</option>
+                        <option value="mental" {{ old('jenis_disabilitas') === 'mental' ? 'selected' : '' }}>Mental</option>
+                        <option value="berbagai" {{ old('jenis_disabilitas') === 'berbagai' ? 'selected' : '' }}>Berbagai</option>
+                    </select>
+                    @error('jenis_disabilitas') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="alamat" class="block text-sm font-medium text-foreground mb-1">Alamat Lengkap <span class="text-red-500">*</span></label>
+                    <textarea name="alamat" id="alamat" rows="2" x-model="form.alamat"
+                              class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50">{{ old('alamat') }}</textarea>
+                    @error('alamat') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-foreground mb-1">Foto KTP <span class="text-red-500">*</span></label>
+                    <div class="flex gap-2">
+                        <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 h-11 rounded-lg border-2 border-dashed border-border hover:border-primary/50 hover:bg-primary/5 transition-colors text-sm text-muted-foreground">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            Pilih File
+                            <input type="file" accept="image/*,.pdf" class="hidden" @change="previewFile($event, 'ktp')">
+                        </label>
+                        <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 h-11 rounded-lg border-2 border-dashed border-primary/40 bg-primary/5 hover:bg-primary/10 transition-colors text-sm text-primary font-medium">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Ambil Foto
+                            <input type="file" accept="image/*" capture="environment" class="hidden" @change="previewCapture($event, 'ktp')">
+                        </label>
+                    </div>
+                    <input type="file" name="foto_ktp" class="hidden">
+                    <p class="text-xs text-muted-foreground mt-1">JPG, PNG, atau PDF. Maks 5MB.</p>
+                    @error('foto_ktp') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    <template x-if="previews.ktp">
+                        <div class="preview-box">
+                            <img :src="previews.ktp" alt="Preview KTP">
+                            <button type="button" class="preview-x" @click="removePreview('ktp')">&times;</button>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        {{-- Submit Button --}}
+        <div class="flex justify-end mt-6">
+            <button type="submit"
+                    class="inline-flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Daftar
+            </button>
+        </div>
+    </form>
+</div>
+@endsection
+
+@push('styles')
+<style>
+    .preview-box { position: relative; margin-top: 0.5rem; border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--c-border); }
+    .preview-box img { width: 100%; max-height: 16rem; object-fit: contain; }
+    .preview-x { position: absolute; top: 0.5rem; right: 0.5rem; background: #ef4444; color: #fff; border-radius: 9999px; width: 1.75rem; height: 1.75rem; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; cursor: pointer; border: none; }
+    .preview-x:hover { background: #dc2626; }
+</style>
+@endpush
+
+@push('scripts')
+<script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('pendaftaranForm', () => ({
+        form: {
+            nik: '{{ old("nik") }}',
+            nama_lengkap: '{{ old("nama_lengkap") }}',
+            telepon: '{{ old("telepon") }}',
+            tempat_lahir: '{{ old("tempat_lahir") }}',
+            tanggal_lahir: '{{ old("tanggal_lahir") }}',
+            jenis_disabilitas: '{{ old("jenis_disabilitas") }}',
+            alamat: '{{ old("alamat") }}',
+        },
+        previews: { ktp: null },
+
+        previewFile(event, key) {
+            const file = event.target.files[0];
+            if (!file) return;
+            this._setFileAndPreview(file, key);
+        },
+
+        previewCapture(event, key) {
+            const file = event.target.files[0];
+            if (!file) return;
+            this._setFileAndPreview(file, key);
+            event.target.value = '';
+        },
+
+        _setFileAndPreview(file, key) {
+            const nameMap = { ktp: 'foto_ktp' };
+            const hiddenInput = document.querySelector('input[name="' + nameMap[key] + '"]');
+            if (hiddenInput) {
+                const dt = new DataTransfer();
+                dt.items.add(file);
+                hiddenInput.files = dt.files;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => { this.previews[key] = e.target.result; };
+            reader.readAsDataURL(file);
+        },
+
+        removePreview(key) {
+            this.previews[key] = null;
+            const nameMap = { ktp: 'foto_ktp' };
+            const hiddenInput = document.querySelector('input[name="' + nameMap[key] + '"]');
+            if (hiddenInput) hiddenInput.value = '';
+        },
+    }));
+});
+</script>
+@endpush
